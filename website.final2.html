@@ -1,0 +1,96 @@
+<html>
+    <head>
+        <title>Riya</title>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <style>
+            .sonal{
+                background-color:rgb(248, 233, 244);
+            }
+            h1{
+                text-align:center;
+                color:blue;
+            }
+            .navbar{
+                display:flex;
+                gap:30px;
+            }
+            .Riya{
+                text-align:center;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="sonal">
+            <div>
+        <h1 font-color="red">Daily Progress Tracker</h1>
+        
+            <h3 align-left="250"><a href="website final.html">Home</a></h3>
+            <h3><a href="About.html">About</a></h3>
+            <h3><a href="About.html">Contact-Us</a></h3>
+        <label>Name</label><br>
+        <div class="navbar">
+            
+        </div>
+        <input type="text" id="fname" placeholder="Enter Your Name"><br>
+        <br>
+        <label>Date</label><br>
+        <input type="number" id="Date" placeholder="Enter Today's Date"><br>
+        <br>
+        <label>What You have done today</label><br>
+        <input type="text" id="Work" placeholder="Enter Your Workdone"><br>
+        <br>
+        <label>How many hours You spent</label><br>
+        <input type="text" id="hours" placeholder="Enter how many hours spent by You"><br>
+        <br>
+        <label>Productivity Level</label><br>
+        <button type="radio">Low</button><br>
+        <br>
+        <button type="radio">Medium</button><br>
+        <br>
+        <button type="radio">High</button><br>
+        <br>
+
+
+<input type="text" id="dataInput" placeholder="Study,Extra-act,Learning,Timepass:TV etc..">
+<button onclick="createChart()">Create Chart</button>
+
+<br><br>
+
+<canvas id="myChart" width="400" height="200"></canvas>
+
+<script>
+
+function createChart(){
+
+let input=document.getElementById("dataInput").value;
+
+let values=input.split(",").map(Number);
+
+let labels=[];
+
+for(let i=0;i<values.length;i++){
+labels.push("Data "+(i+1));
+}
+
+const ctx=document.getElementById("myChart").getContext("2d");
+
+new Chart(ctx,{
+type:"line",
+data:{
+labels:labels,
+datasets:[{
+label:"User Data",
+data:values,
+borderWidth:2
+}]
+}
+});
+
+}
+</script>
+<div class="Riya">
+<h2><a href="req.html">What to do now ?</a></h2></div>
+</div>
+</div>
+</body>
+</html>
